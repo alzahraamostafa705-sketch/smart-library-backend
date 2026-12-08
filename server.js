@@ -25,7 +25,10 @@ app.use((err, req, res, next) => {
   console.error(err);
   if (err.name === "MulterError") {
     return res.status(400).json({
-      message: err.code === "LIMIT_FILE_SIZE" ? "Image is too large (max 2 MB)." : err.message,
+      message:
+        err.code === "LIMIT_FILE_SIZE"
+          ? "Image is too large (max 2 MB)."
+          : err.message,
     });
   }
   if (err.message === "Only image files are allowed.") {
@@ -39,8 +42,14 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+if (!process.env.VERCEL) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
   });
-});
+} else {
+  connectDB();
+}
+
+module.exports = app;

@@ -170,5 +170,4 @@ router.delete(
 // Reviews live under a book:  /api/books/:bookId/reviews
 router.use("/:bookId/reviews", reviewRoutes);
 
-
 module.exports = router;
